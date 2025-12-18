@@ -1,0 +1,106 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #bcd2ef;
+}
+
+.wrapper{
+    width: 450px;
+    height: 350px;
+    background: #ffff;
+    border-radius: 10px;
+}
+
+.wrapper header{
+    display: flex;
+    align-items: center;
+    padding: 25px 30px 10px;
+    justify-content: space-between; 
+}
+
+header .cuarentDate{
+    font-size: 1.45rem;
+    font-weight: bold;
+}
+
+header .icons span{
+    height: 40px;
+    width: 40px;
+    color: #878787;
+    font-size: 1.9rem;
+    margin: 0 1px;
+    cursor: pointer;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    background: #f2f2f2;
+}
+
+header .icons span:hover{
+    background: #f2f2f2;
+
+}
+
+header .icons span:last-child{
+    margin-right: 10px;
+}
+
+.calnder{
+    padding: 20px;
+}
+
+.calnder ul{
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.calnder .weeks li{
+    /* font-weight: 500; */
+}
+
+.calnder .days li{
+    cursor:pointer;
+    margin-top: 10px;
+}
+
+.days li.inactive{
+    color: #aaa;
+}
+
+.calnder ul li{
+    position: relative;
+    width: calc(100% / 7);
+} 
+
+.calnder .days li::before{
+    position: absolute;
+    content: "";
+    height: 30px;
+    width: 30px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+
+}
+
+.days li:hover::before{
+    background-color: #99c0ef80;
+}
+
+.days li.active::before{
+    background-color: rgba(255, 0, 0, 0.44);
+}

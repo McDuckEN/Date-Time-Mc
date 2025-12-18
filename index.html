@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Date Time Mc</title>
+    <link rel="stylesheet" href="style.css">
+	    <link rel="icon" type="image/x-icon" href="img/Time-Date-icon.ico">
+<style type="text/css">
+
+body {
+	background-color: #bcd2ef;
+}
+
+.style1 {
+	font-family: "Times New Roman", Times, serif;
+	font-style: italic;
+	font-weight: bold;
+	font-size: 36px;
+	color: #0000FF;
+}
+</style></head>
+
+<body>
+<div align="center">
+  <p><span class="style1" style="text-shadow:inherit">Mc Duck Enterprises</span></p>
+  <table width="838" height="465" cellpadding="2" cellspacing="2">
+    <tr>
+	  <td width="400" height="434" scope="col"><iframe src="Calendar/index.html" width="400" height="400"></iframe></td>
+	  <td width="422" scope="col"><iframe src="Clock/ClockJS.html" width="400" height="400"></iframe>
+        <p>
+        
+        <div id="dip_Time" class="dip_Time" style="text-align:center; font-family:Tahoma; font-weight:bold; font-size:18px;" onload="ShowTime()"></div>
+    	<div id="dip_Date" class="dip_Date" style="text-align:center ; font-family:Tahoma; font-weight:bold; font-size:18px;"  onload="ShowDate()">
+    	  <div align="center"></div>
+    	</div>
+		</p>
+	  </tr>
+  </table>
+</div>
+</body>
+
+<script>
+
+    function ShowDate()
+    {     
+        var date = new Date();
+
+        document.getElementById('dip_Date').innerText = date.getFullYear();
+        document.getElementById('dip_Date').textContent = date.getMonth() + "/" +  date.getDay() + "/" + date.getFullYear();
+    }
+
+    ShowDate();
+
+    function ShowTime()
+    {
+        var date = new Date();
+
+        var H = date.getHours();
+        var M = date.getMinutes();
+        var S = date.getSeconds();
+
+        var se = "AM";
+        
+        if(H == 0)
+        {
+            H = 12;
+        }
+
+        if(H > 12)
+        {
+            H = H - 12;
+            se = "PM";
+        }
+
+        H = (H < 10) ? "O" + H : H;
+        M = (M < 10) ? "O" + M : M;
+        S = (S < 10) ? "O" + S : S;
+
+        var time = H + ":" + M + ":" + S + " " + se;
+
+        document.getElementById('dip_Time').innerText = time;
+        document.getElementById('dip_Time').textContent = time;
+
+        setTimeout(ShowTime,1000);
+    }
+
+    ShowTime();
+
+</script>
+
+</html>
